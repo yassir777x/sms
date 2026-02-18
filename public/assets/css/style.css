@@ -1,0 +1,874 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+
+input,
+select,
+button {
+    border: none;
+    outline: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+ul {
+    list-style-type: none;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+/* *
+    * LOGIN / REGISTRATION STYLING 
+* */
+
+.container {
+    display: flex;
+    flex-direction: row;
+}
+
+.registration_side {
+    background-color: #d8d8d8;
+    width: 45%;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+
+.login_form,
+.signup_form {
+    /* display: flex;
+    align-items: center;
+    justify-content: center; */
+    /* height: 100%; */
+    flex-direction: column;
+    position: absolute;
+    background-color: red;
+
+}
+
+.signup_form {
+    display: none;
+}
+
+.login_form {
+    display: block;
+}
+
+.registration_side.active .signup_form {
+    display: block;
+}
+
+.registration_side.active .login_form {
+    display: none;
+}
+
+.login_img {
+    background-image: url("../images/login_image.jpeg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    width: 55%;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: white;
+    position: relative;
+}
+
+.login_img::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: -1;
+}
+
+.login_img .project_title {
+    font-size: 50px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.login_img .project_description {
+    text-align: center;
+    font-size: 19px;
+    width: 600px;
+}
+
+.form {
+    background-color: #ddd8d8;
+    width: fit-content;
+    width: 330px;
+    padding: 40px 30px;
+    box-shadow: 0px 0px 20px #b2b2b2;
+}
+
+.login_title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.input_box {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    margin-block: 30px;
+}
+
+.input_box label {
+    color: #4B352A;
+    font-size: 14px;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.input_box input,
+.input_box select {
+    width: 100%;
+    height: 40px;
+    padding: 0px 10px;
+    background: transparent;
+    border: 2px solid #888483;
+    /* cursor: pointer; */
+}
+
+.input_box label {
+    margin-bottom: 5px;
+}
+
+.submit_btn {
+    width: 100%;
+    height: 40px;
+    cursor: pointer;
+}
+
+.signup_link,
+.login_link {
+    display: flex;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.signup_link input[type="reset"],
+.login_link input[type="reset"] {
+    background-color: transparent;
+    text-decoration: underline;
+    color: blue;
+    cursor: pointer;
+}
+
+
+.login,
+.sign_up {
+    background-color: transparent;
+    text-decoration: underline;
+    color: blue;
+    cursor: pointer;
+}
+
+.error {
+    color: red;
+}
+
+/* ! ==================== */
+/* ! ADMIN DASHBOARD */
+/* ! ==================== */
+
+
+
+.nav-bar {
+    background-color: #f6f6f6;
+    box-shadow: 0px 0px 15px #d8d8d8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 100px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 70px;
+    z-index: 2;
+
+}
+
+.nav-bar-logo {
+    font-size: 35px;
+}
+
+.nav-bar-logo span {
+    color: #4E71FF;
+}
+
+main {
+    margin-top: 70px;
+    display: flex;
+}
+
+.sidebar {
+    background-color: #f6f6f6;
+    width: 300px;
+    height: calc(100vh - 70px);
+    overflow-y: auto;
+    position: fixed;
+    width: 320px;
+    z-index: 1;
+}
+
+.sidebar h3 {
+    margin-block: 30px;
+    padding-left: 20px;
+    font-size: 15px;
+}
+
+.sub_menu,
+.left_sub_menu {
+    display: flex;
+    align-items: center;
+}
+
+.sub_menu {
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.sub_menu.active {
+    color: #4E71FF;
+}
+
+.sub_menu.active a.left_sub_menu {
+    color: #4E71FF;
+}
+
+.sub_menu.active .left_sub_menu p {
+    font-size: 19px;
+}
+
+.sub_menu .left_sub_menu svg {
+    transition: .2s;
+}
+
+.sub_menu.active .left_sub_menu svg {
+    width: 26px;
+}
+
+.sub_menu .left_sub_menu {
+    display: flex;
+    gap: 10px;
+}
+
+.sub_menu .left_sub_menu p {
+    font-size: 16px;
+    transition: .2s;
+}
+
+.sub_menu .show_drop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sub_menu .show_drop img {
+    width: 13px;
+}
+
+.menu_list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.menu_items {
+    padding: 0px 20px;
+}
+
+.menu_items svg {
+    width: 18px;
+}
+
+.sub_menu:hover,
+.sub_menu:hover a.left_sub_menu {
+    color: #4E71FF;
+}
+
+
+.logout a {
+    color: #4E71FF;
+    cursor: pointer;
+    border: 1px solid #4E71FF;
+    padding: 7px 20px;
+    transition: .3s;
+    text-decoration: none;
+}
+
+.logout a:hover {
+    background-color: #4E71FF;
+    color: white;
+}
+
+.sub_menu_wrapper {
+    display: none;
+}
+
+.sub_menu_items {
+    margin-top: 15px;
+    padding-block: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    margin-left: 15px;
+}
+
+.sub_menu_items li .link_to_page {
+    color: #939394;
+    position: relative;
+    width: 100%;
+    display: block;
+    padding-left: 25px;
+}
+
+
+
+.sub_menu_items::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background-color: #758ded;
+}
+
+.sub_menu_items li .link_to_page:hover {
+    color: #899ff5;
+}
+
+.sub_menu_items li .link_to_page::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    transform: translate(-50%, 50%);
+    top: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #758ded;
+    opacity: 0;
+}
+
+.sub_menu_items li .link_to_page:hover::before {
+    opacity: 1;
+}
+
+.sub_menu_items li .link_to_page.circle {
+    color: #6c87f4;
+}
+
+.sub_menu_items li .link_to_page.circle::before {
+    opacity: 1;
+}
+
+
+
+.section {
+
+    margin: 40px;
+    margin-left: 360px;
+    margin-top: 70px;
+    width: 100%;
+    z-index: 0;
+}
+
+.dashboard_header {
+    position: relative;
+}
+
+.dashboard_header .dash_right_img {
+    position: absolute;
+    top: -50%;
+    right: 30px;
+    z-index: -1;
+}
+
+.dashboard_title {
+    background-color: rgba(252, 197, 197, 0.588);
+    display: flex;
+    align-items: center;
+    border-radius: 20px;
+    padding-inline: 30px;
+    margin-bottom: 20px;
+    width: 600px;
+    height: fit-content;
+}
+
+
+.dashboard_title h3 {
+    margin-bottom: 10px;
+    font-size: 21px;
+    font-weight: 600;
+    color: rgb(255, 135, 135);
+
+}
+
+.dashboard_title p {
+    font-size: 12px;
+    line-height: 20px;
+    color: rgb(133, 133, 133);
+}
+
+.dashboard_title img {
+    width: 150px;
+
+}
+
+.cards {
+    margin-top: 60px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.cards .card {
+    min-width: 260px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+    padding-inline: 20px;
+    padding-block: 35px;
+    color: white;
+    border-radius: 20px;
+}
+
+.cards .card:nth-child(1) {
+    background-color: #4db9ca;
+}
+
+.cards .card:nth-child(2) {
+    background-color: rgb(94, 250, 94);
+}
+
+.cards .card:nth-child(3) {
+    background-color: #d8b35d;
+}
+
+.cards .card:nth-child(4) {
+    background-color: rgb(250, 94, 208);
+}
+
+.cards .card h6 {
+    font-size: 27px;
+}
+
+.cards .card .card_icon {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-right: 15px;
+}
+
+
+/* * ======= add students ======== */
+
+
+.main_section {
+    margin: 40px 30px 10px;
+    width: 100%;
+    margin-left: 360px;
+}
+
+.section_navbar {
+    background-color: #ffffff;
+    box-shadow: 0px 0px 10px rgb(234, 233, 233);
+    width: 100%;
+    height: 50px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    padding: 4px 20px;
+}
+
+.section_navbar h4 {
+    font-weight: 600;
+    font-size: 13px;
+    position: relative;
+    color: #4E71FF;
+    text-transform: capitalize;
+}
+
+.section_navbar h4::after {
+    content: '';
+    width: 1px;
+    height: 30px;
+    background-color: #4E71FF;
+    position: absolute;
+    top: -50%;
+    margin-left: 20px;
+}
+
+/* * ==== ADD STUDENT ===== * */
+
+.form_wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.form_semi_title {
+    font-size: 15px;
+    display: flex;
+    color: #574fd1;
+    position: relative;
+    margin-inline: 10px;
+
+}
+
+.form_semi_title::before {
+    content: '1';
+    background-color: #574fd1;
+    color: #fff;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-right: 10px;
+    font-size: 12px;
+}
+
+.form_semi_title::after {
+    content: '';
+    width: 100%;
+    height: 1px;
+    background-color: #574fd1;
+    position: absolute;
+    bottom: -5px;
+}
+
+.page_title {
+    text-align: center;
+}
+
+.inputs_wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: 50px;
+}
+
+
+
+.input_wrapper {
+    position: relative;
+    width: 350px;
+    border-radius: 20px;
+    /* margin-top: 30px; */
+}
+
+.error {
+    color: red;
+    margin-left: 12px;
+}
+
+.input_wrapper input,
+.input_wrapper select,
+.input_wrapper textarea {
+    width: 100%;
+    height: 50px;
+    border: 2px solid #6c87f4;
+    border-radius: 40px;
+    padding: 0px 20px;
+}
+
+
+.input_wrapper input::placeholder {
+    font-size: 15px;
+}
+
+.input_wrapper label {
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-size: 11px;
+    background-color: #574fd1;
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 50px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px;
+    gap: 13px;
+}
+
+.buttons button[type="reset"],
+.buttons button[type="submit"] {
+    height: 40px;
+    font-size: 15px;
+    border-radius: 20px;
+    color: white;
+}
+
+.buttons button[type="reset"]:active,
+.buttons button[type="submit"]:active {
+    transform: scale(.99);
+}
+
+.buttons button[type="reset"],
+.reset {
+    background-color: #efb328 !important;
+    width: 120px !important;
+}
+
+.buttons button[type="submit"] {
+    background-color: #574fd1;
+    width: 160px;
+}
+
+.search_box {
+    border: 1px solid #4E71FF;
+    width: 290px;
+    height: 40px;
+    margin-top: 20px;
+    border-radius: 40px;
+}
+
+.search_box input {
+    width: 100%;
+    height: 100%;
+    padding-left: 15px;
+    border-radius: 40px;
+}
+
+.students_table {
+    width: 100%;
+    margin-top: 30px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.students_table thead {
+    background-color: #889ffc;
+    color: white;
+    text-transform: capitalize;
+}
+
+.students_table thead tr th {
+    text-align: left;
+    padding: 10px;
+    border: 1px solid #d9d7d7;
+}
+
+.students_table .all_students tr td {
+    padding: 10px;
+    border: 1px solid #d9d7d7;
+    height: 50px;
+}
+
+.students_table .all_students tr:nth-child(odd) {
+    background-color: rgba(235, 238, 242, 0.859);
+}
+.students_table .all_students tr:nth-child(even):not(.new_row) {
+    background-color: rgba(192, 197, 245, 0.619);
+}
+
+.students_table .all_students .new_row{
+    text-align: center;
+}
+.students_table .all_students .new_row td {
+    padding: 0px;
+    height: 40px;
+}
+
+.students_table .all_students .new_row td a{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    height: 100%;
+    color: #4E71FF;
+}
+
+
+.students_table .all_students td .actions {
+    display: flex;
+    justify-content: space-around;
+}
+
+.students_table .all_students td .actions .modify a {
+    color: #fff;
+    background-color: #efb328;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pad: 5px;
+}
+.students_table .all_students td .actions .delete a {
+    color: #fff;
+    background-color: rgb(237, 45, 45);
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.all_students tr td img {
+    width: 40px;
+    height: 40px;
+}
+
+.students_table thead tr th ,
+.all_students tr td {
+    text-align: center;
+}
+
+
+.classes_cards {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+
+
+
+
+
+.classes_cards .add_card {
+    width: 160px;
+    height: 140px;
+    border: 2px dashed #4E71FF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: #4E71FF;
+    border-radius: 10px;
+}
+
+
+.class_form {
+    background-color: #fff;
+    border: 1px solid #b2b2b2;
+    width: 600px;
+    margin: auto;
+    margin-top: 30px;
+    border-radius: 40px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px 50px;
+}
+
+.class_wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.class_wrapper .input_wrapper {
+    width: 100%;
+    margin-top: 30px;
+}
+
+
+.classes_cards {
+    margin-top: 30px;
+}
+
+.class_card {
+    border: 1px solid #e3e3e3;
+    width: 200px;
+    padding: 20px;
+}
+
+.class_card .class_name_actions {
+    margin-bottom: 20px;
+}
+
+.class_card .class_name_actions .actions {
+    display: flex;
+    gap: 5px;
+    
+}
+
+.class_card .class_info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.class_card .class_info h4 {
+    font-size: 18px;
+}
+
+
+
+.checkboxes {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.checkboxes .checkbox {
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: -20px;
+}
+
+.checkboxes_wrapper h4 {
+    margin-bottom: 10px;
+}
+
+.input_wrapper textarea {
+    resize: none;
+    padding-top: 10px;
+    text-align: start;
+    z-index: 2;
+}
+
+.subject_card {
+    width: 200px !important;
+    border-radius: 20px; 
+}
